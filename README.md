@@ -1,5 +1,7 @@
 # ShopSense — AI-Powered E-Commerce with Recommendations & Shopping Assistant
 
+**Live:** https://shopsense-blue.vercel.app · [How it works](WORKFLOW.md)
+
 ShopSense is a full-stack e-commerce store with a personalised recommendation engine, hybrid
 keyword + semantic search, and an AI shopping assistant that uses tool calling to search,
 compare, check stock and add items to the cart. Everything runs offline by default: a
@@ -128,6 +130,20 @@ Meilisearch with the same filters → weighted RRF → category-diversity re-ran
 | DevOps | Docker, Docker Compose, GitHub Actions |
 
 ## Screenshots
+
+### Live site (light and dark theme)
+
+Captured from https://shopsense-blue.vercel.app. Use the sun/moon button in the header to switch themes
+(defaults to your OS setting and is remembered).
+
+| Light | Dark |
+|---|---|
+| ![Home, light theme](docs/screenshots/live-home-light.png) | ![Home, dark theme](docs/screenshots/live-home-dark.png) |
+| ![Product page, light theme](docs/screenshots/live-product-light.png) | ![Search, dark theme](docs/screenshots/live-search-dark.png) |
+
+<img src="docs/screenshots/live-mobile-home.png" alt="Home page on mobile (390x844)" width="320">
+
+### Feature walkthrough (Docker stack, earlier theme)
 
 Captured from the running Docker stack with `node scripts/screenshots.mjs` (synthetic data).
 

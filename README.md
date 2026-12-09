@@ -305,6 +305,11 @@ Docker images and boots the full stack with a smoke test on every push and pull 
   candidates; the online A/B test with server-side attribution decides between them.
 - More trade-offs and scope notes: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
+## How it works
+
+Architecture, request/data flow, data model, deployment and environment variables are documented in
+[`WORKFLOW.md`](WORKFLOW.md).
+
 ## Repository layout
 
 ```

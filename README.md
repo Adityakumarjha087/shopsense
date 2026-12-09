@@ -16,10 +16,19 @@ Stripe-webhook state machine as live Stripe.
 | **App** | [shopsense-blue.vercel.app](https://shopsense-blue.vercel.app) |
 | **API docs** | [shopsense-api-jqwh.onrender.com/api/docs/](https://shopsense-api-jqwh.onrender.com/api/docs/) |
 | **Health** | [shopsense-api-jqwh.onrender.com/health](https://shopsense-api-jqwh.onrender.com/health) |
-| **Demo login** | `demo@shopsense.dev` / `Demo@12345` (admin: `admin@shopsense.dev` / `Admin@12345`) |
+| **Demo login** | see [Demo account](#demo-account) |
 
 > Hosted on free tiers (Vercel + Render + Neon Postgres). The backend sleeps after 15 minutes idle, so the
 > first request can take about a minute — open the health link first. Demo limits: ML service, Meilisearch and MLflow not deployed — search runs on Postgres and recommendations use SQL fallbacks.
+
+### Demo account
+
+The login page does not display credentials; use these seeded accounts on the live demo or a local stack:
+
+| Role | Email | Password |
+|---|---|---|
+| Customer | `demo@shopsense.dev` | `Demo@12345` |
+| Admin (`/admin`) | `admin@shopsense.dev` | `Admin@12345` |
 
 ## Features
 

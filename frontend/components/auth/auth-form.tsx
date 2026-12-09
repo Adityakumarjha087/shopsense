@@ -47,7 +47,6 @@ export function AuthForm({ mode, googleEnabled }: { mode: "login" | "register"; 
     <div className="mx-auto max-w-sm space-y-6 py-10">
       <div className="text-center">
         <h1 className="text-2xl font-bold">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
-        {mode === "login" && <p className="mt-1 text-sm text-muted-foreground">Demo: demo@shopsense.dev / Demo@12345</p>}
       </div>
       <form onSubmit={submit} className="space-y-4" aria-label={mode === "login" ? "Sign in" : "Register"}>
         {mode === "register" && (

@@ -3,39 +3,52 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: oklch(0.99 0.003 260);
-  --foreground: oklch(0.2 0.02 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 260);
-  --muted: oklch(0.96 0.006 260);
-  --muted-foreground: oklch(0.48 0.02 260);
-  --primary: oklch(0.5 0.19 275);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.94 0.02 275);
-  --secondary-foreground: oklch(0.3 0.08 275);
-  --accent: oklch(0.75 0.15 65);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.91 0.008 260);
-  --input: oklch(0.88 0.01 260);
-  --ring: oklch(0.55 0.19 275);
+  /* Light: white + green */
+  --background: #ffffff;
+  --foreground: #052e16;
+  --card: #ffffff;
+  --card-foreground: #052e16;
+  --muted: #f0fdf4;
+  --muted-foreground: #166534;
+  --primary: #15803d;
+  --primary-foreground: #ffffff;
+  --secondary: #dcfce7;
+  --secondary-foreground: #14532d;
+  --accent: #22c55e;
+  --destructive: #dc2626;
+  --border: #bbf7d0;
+  --input: #86efac;
+  --ring: #16a34a;
+  --highlight: #15803d;
+  --glow-1: rgb(34 197 94 / 0.22);
+  --glow-2: rgb(22 163 74 / 0.16);
+  --glow-3: rgb(187 247 208 / 0.55);
+  --surface-glass: rgb(255 255 255 / 0.72);
+  --shadow-3d: 0 1px 2px rgb(5 46 22 / 0.06), 0 4px 10px -2px rgb(5 46 22 / 0.08), 0 12px 24px -8px rgb(22 163 74 / 0.14);
+  --shadow-3d-hover: 0 2px 4px rgb(5 46 22 / 0.06), 0 12px 24px -6px rgb(5 46 22 / 0.12), 0 28px 48px -12px rgb(22 163 74 / 0.28);
 }
 
 .dark {
-  --background: oklch(0.16 0.015 265);
-  --foreground: oklch(0.95 0.005 260);
-  --card: oklch(0.2 0.018 265);
-  --card-foreground: oklch(0.95 0.005 260);
-  --muted: oklch(0.25 0.02 265);
-  --muted-foreground: oklch(0.72 0.02 260);
-  --primary: oklch(0.7 0.16 275);
-  --primary-foreground: oklch(0.16 0.02 265);
-  --secondary: oklch(0.28 0.04 275);
-  --secondary-foreground: oklch(0.92 0.02 275);
-  --accent: oklch(0.78 0.14 65);
-  --destructive: oklch(0.65 0.2 27);
-  --border: oklch(0.3 0.02 265);
-  --input: oklch(0.34 0.02 265);
-  --ring: oklch(0.7 0.16 275);
+  /* Dark: true black with emerald / cyan / violet accents */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
+  --muted: #111111;
+  --muted-foreground: #a3a3a3;
+  --primary: #10b981;
+  --primary-foreground: #000000;
+  --secondary: #111111;
+  --secondary-foreground: #ffffff;
+  --accent: #22d3ee;
+  --destructive: #f87171;
+  --border: #262626;
+  --input: #262626;
+  --ring: #22d3ee;
+  --highlight: #a78bfa;
+  --surface-glass: #0a0a0a;
+  --shadow-3d: 0 0 0 1px rgb(255 255 255 / 0.02);
+  --shadow-3d-hover: 0 0 0 1px rgb(16 185 129 / 0.35), 0 8px 30px -10px rgb(16 185 129 / 0.35);
 }
 
 @theme inline {
@@ -54,6 +67,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -79,7 +93,63 @@
   }
 }
 
+/* Soft animated glow behind the page (light theme only). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vmax 40vmax at 10% 15%, var(--glow-1), transparent 60%),
+    radial-gradient(35vmax 35vmax at 90% 25%, var(--glow-3), transparent 60%),
+    radial-gradient(45vmax 45vmax at 60% 95%, var(--glow-2), transparent 60%);
+  background-size: 140% 140%;
+  animation: glow-drift 24s ease-in-out infinite alternate;
+}
+.dark body::before {
+  display: none;
+}
+@keyframes glow-drift {
+  0% { background-position: 0% 0%, 100% 0%, 50% 100%; }
+  50% { background-position: 30% 20%, 70% 30%, 30% 70%; }
+  100% { background-position: 10% 40%, 90% 10%, 70% 80%; }
+}
+
+@layer components {
+  /* Glassy surface with layered shadows. */
+  .surface-3d {
+    background-color: var(--surface-glass);
+    box-shadow: var(--shadow-3d);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 300ms ease, border-color 200ms ease;
+  }
+  /* Cards that lift and tilt slightly on hover. */
+  .tilt-3d {
+    transform: perspective(900px) rotateX(0) rotateY(0) translateZ(0);
+    transform-style: preserve-3d;
+  }
+  .tilt-3d:hover,
+  .tilt-3d:focus-within {
+    transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateZ(12px) translateY(-4px);
+    box-shadow: var(--shadow-3d-hover);
+  }
+  .dark .tilt-3d:hover,
+  .dark .tilt-3d:focus-within {
+    transform: translateY(-2px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+  .tilt-3d:hover,
+  .tilt-3d:focus-within {
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {

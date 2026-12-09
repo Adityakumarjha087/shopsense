@@ -15,7 +15,7 @@ interface Props {
 export function ProductCard({ product, onSelect, priority, headingLevel = 3 }: Props) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-md">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl surface-3d tilt-3d border border-border hover:border-ring">
       <div className="aspect-square overflow-hidden bg-muted">
         {product.image ? (
           // eslint-disable-next-line @next/next/no-img-element

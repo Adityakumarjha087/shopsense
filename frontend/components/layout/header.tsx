@@ -14,7 +14,7 @@ export async function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex shrink-0 items-center gap-1.5 text-lg font-bold tracking-tight" aria-label="ShopSense home">
-          <Sparkles className="size-5 text-primary" aria-hidden="true" />
+          <Sparkles className="size-5 text-primary dark:text-highlight" aria-hidden="true" />
           <span>ShopSense</span>
         </Link>
         <div className="mx-2 hidden flex-1 md:block">

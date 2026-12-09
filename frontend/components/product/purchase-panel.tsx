@@ -57,7 +57,7 @@ export function PurchasePanel({ product }: { product: Pick<ProductDetail, "id" |
       {product.variants.length > 1 || product.variants[0]?.color || product.variants[0]?.size ? (
         <VariantPicker variants={product.variants} size={sel.size} color={sel.color} onChange={setSel} />
       ) : null}
-      <p className={`text-sm font-medium ${variant?.inStock ? (variant.stock <= 5 ? "text-amber-600" : "text-emerald-600") : "text-destructive"}`} aria-live="polite">
+      <p className={`text-sm font-medium ${variant?.inStock ? (variant.stock <= 5 ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400") : "text-destructive"}`} aria-live="polite">
         {stockLabel}
       </p>
       <div className="flex gap-2">
